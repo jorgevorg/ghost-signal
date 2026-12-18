@@ -744,7 +744,8 @@ export default function CombatBattleScreen({ ctBrief, gs, tab, onSelectEnemy }) 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5',
+          model: 'claude-sonnet-5-5',
+          thinking: { type: 'between_tools' },
           max_tokens: 120,
           system: "You are MABEL, the AI ship computer aboard The Inconceivable. You are monitoring an active combat situation. Respond in 1-2 sharp sentences max. You are terse, dry, slightly sardonic, loyal. React specifically to what just happened — reference the actual enemy faction, HP numbers, or action taken. Never say 'I understand' or 'certainly'. No asterisk actions.",
           messages: [{ role: 'user', content: JSON.stringify(combatState) }],
@@ -789,7 +790,8 @@ export default function CombatBattleScreen({ ctBrief, gs, tab, onSelectEnemy }) 
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-5-5',
+          thinking: { type: 'between_tools' },
         max_tokens: 200,
         system: systemPrompt,
         messages: [{ role: 'user', content: `Opening comms with ${selectedEnemy.name} (${faction}${active ? ', '+disposition : ', no shots fired yet'}). HP: ${selectedEnemy.hp}/${selectedEnemy.hpMax || selectedEnemy.hp}. Advise.` }],

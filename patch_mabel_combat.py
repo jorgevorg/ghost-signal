@@ -61,7 +61,8 @@ NEW3 = """    setTimeout(() => setCombatResult(null), travelMs + 1800);
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5',
+          model: 'claude-sonnet-5-5',
+          thinking: { type: 'between_tools' },
           max_tokens: 120,
           system: "You are MABEL, the AI ship computer aboard The Inconceivable. You are monitoring an active combat situation. Respond in 1-2 sharp sentences max. You are terse, dry, slightly sardonic, loyal. React specifically to what just happened — reference the actual enemy faction, HP numbers, or action taken. Never say 'I understand' or 'certainly'. No asterisk actions.",
           messages: [{ role: 'user', content: JSON.stringify(combatState) }],
@@ -96,7 +97,8 @@ NEW4 = """  // ── MABEL COMMS channel — fires when overlay opens ───
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-5-5',
+          thinking: { type: 'between_tools' },
         max_tokens: 200,
         system: `You are MABEL, advising your crew during an open communication channel with an enemy vessel. The enemy is ${faction}, currently ${disposition}. Speak in 2-3 sentences as a tactical advisor. Be specific about what you know about this faction. You can be suspicious, wry, or cautiously optimistic depending on disposition. Never be generic. No asterisk actions.`,
         messages: [{ role: 'user', content: `Opening comms with ${selectedEnemy.name} (${faction}, ${disposition}). HP: ${selectedEnemy.hp}/${selectedEnemy.hpMax || selectedEnemy.hp}. Advise.` }],
